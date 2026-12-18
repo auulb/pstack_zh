@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pstack_zh",
+  "version": "0.15.51",
+  "description": "[中文] pstack 工程工作流套件中文镜像（源自 cursor/plugins/pstack，包含 60 个技能、22 份 Playbook、24 条工程原则与 Antigravity 平台适配层）。",
+  "author": {
+    "name": "auulb (Chinese mirror of Lauren Tan's pstack)"
+  },
+  "homepage": "https://github.com/auulb/pstack_zh",
+  "repository": "https://github.com/auulb/pstack_zh",
+  "license": "MIT",
+  "keywords": [
+    "pstack",
+    "pstack_zh",
+    "poteto-mode",
+    "workflow",
+    "principles",
+    "agent-style",
+    "subagents",
+    "unslop",
+    "antigravity"
+  ]
+}

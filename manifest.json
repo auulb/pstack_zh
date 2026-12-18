@@ -1,0 +1,852 @@
+{
+  "upstreamRepo": "https://github.com/cursor/plugins",
+  "upstreamSubdir": "pstack",
+  "upstreamBranch": "main",
+  "upstreamCommit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+  "upstreamMainCommit": "8519d086ddfcc39141ee186d63fb30f27e30f4fb",
+  "upstreamCommitDate": "2026-12-03 20:00:21 -0600",
+  "upstreamVersion": "0.15.51",
+  "skillCount": 60,
+  "collisionRenames": {
+    "tdd": "pstack-tdd_zh",
+    "teach": "pstack-teach_zh"
+  },
+  "agents": [
+    {
+      "upstreamPath": "pstack/agents/poteto-agent.md",
+      "localPath": "agents/poteto-agent.md",
+      "skillCopy": "skills/poteto-mode_zh/references/poteto-agent.md"
+    },
+    {
+      "upstreamPath": "pstack/agents/comment-sicko.md",
+      "localPath": "agents/comment-sicko.md",
+      "skillCopy": "skills/no-comments_zh/references/comment-sicko.md"
+    }
+  ],
+  "harnessDocs": [
+    {
+      "localPath": "docs/harness/antigravity.md",
+      "skillCopies": [
+        "skills/poteto-mode_zh/references/antigravity-harness.md",
+        "skills/setup-pstack_zh/references/antigravity-harness.md"
+      ]
+    },
+    {
+      "upstreamPath": "pstack/docs/harness/claude-code.md",
+      "localPath": "docs/harness/claude-code.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "architect_zh",
+      "upstreamName": "architect",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/architect",
+      "localPath": "skills/architect_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 11
+    },
+    {
+      "name": "arena_zh",
+      "upstreamName": "arena",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/arena",
+      "localPath": "skills/arena_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 48
+    },
+    {
+      "name": "automate-me_zh",
+      "upstreamName": "automate-me",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/automate-me",
+      "localPath": "skills/automate-me_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 104
+    },
+    {
+      "name": "benchmark-checklist_zh",
+      "upstreamName": "benchmark-checklist",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/benchmark-checklist",
+      "localPath": "skills/benchmark-checklist_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 39
+    },
+    {
+      "name": "blast-radius_zh",
+      "upstreamName": "blast-radius",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/blast-radius",
+      "localPath": "skills/blast-radius_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 50
+    },
+    {
+      "name": "bro_zh",
+      "upstreamName": "bro",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/bro",
+      "localPath": "skills/bro_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 7
+    },
+    {
+      "name": "correct_zh",
+      "upstreamName": "correct",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/correct",
+      "localPath": "skills/correct_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 32
+    },
+    {
+      "name": "create-formal-verification-skill_zh",
+      "upstreamName": "create-formal-verification-skill",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/create-formal-verification-skill",
+      "localPath": "skills/create-formal-verification-skill_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 43
+    },
+    {
+      "name": "create-verification-skill_zh",
+      "upstreamName": "create-verification-skill",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/create-verification-skill",
+      "localPath": "skills/create-verification-skill_zh",
+      "mdFiles": [
+        "SKILL.md",
+        "references/feature-map-example/README.md",
+        "references/feature-map-example/create-note.md",
+        "references/feature-map-example/search.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 175
+    },
+    {
+      "name": "figure-it-out_zh",
+      "upstreamName": "figure-it-out",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/figure-it-out",
+      "localPath": "skills/figure-it-out_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 52
+    },
+    {
+      "name": "how_zh",
+      "upstreamName": "how",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/how",
+      "localPath": "skills/how_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 21
+    },
+    {
+      "name": "in-your-own-words_zh",
+      "upstreamName": "in-your-own-words",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/in-your-own-words",
+      "localPath": "skills/in-your-own-words_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 7
+    },
+    {
+      "name": "interrogate_zh",
+      "upstreamName": "interrogate",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/interrogate",
+      "localPath": "skills/interrogate_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 31
+    },
+    {
+      "name": "ketchup_zh",
+      "upstreamName": "ketchup",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/ketchup",
+      "localPath": "skills/ketchup_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 43
+    },
+    {
+      "name": "ketchup-video_zh",
+      "upstreamName": "ketchup-video",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/ketchup-video",
+      "localPath": "skills/ketchup-video_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 29
+    },
+    {
+      "name": "maintain-formal-verification-skill_zh",
+      "upstreamName": "maintain-formal-verification-skill",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/maintain-formal-verification-skill",
+      "localPath": "skills/maintain-formal-verification-skill_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 58
+    },
+    {
+      "name": "maintain-verification-skill_zh",
+      "upstreamName": "maintain-verification-skill",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/maintain-verification-skill",
+      "localPath": "skills/maintain-verification-skill_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 39
+    },
+    {
+      "name": "make-bot-ui_zh",
+      "upstreamName": "make-bot-ui",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/make-bot-ui",
+      "localPath": "skills/make-bot-ui_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 115
+    },
+    {
+      "name": "no-comments_zh",
+      "upstreamName": "no-comments",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/no-comments",
+      "localPath": "skills/no-comments_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 24
+    },
+    {
+      "name": "no-prose_zh",
+      "upstreamName": "no-prose",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/no-prose",
+      "localPath": "skills/no-prose_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 46
+    },
+    {
+      "name": "poteto-help_zh",
+      "upstreamName": "poteto-help",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/poteto-help",
+      "localPath": "skills/poteto-help_zh",
+      "mdFiles": [
+        "SKILL.md",
+        "references/prompting.md",
+        "references/recipes.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 269
+    },
+    {
+      "name": "poteto-mode_zh",
+      "upstreamName": "poteto-mode",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/poteto-mode",
+      "localPath": "skills/poteto-mode_zh",
+      "mdFiles": [
+        "SKILL.md",
+        "worker.md",
+        "references/bugbot-triage.md",
+        "playbooks/authoring-a-skill.md",
+        "playbooks/autonomous-run.md",
+        "playbooks/autopilot-full.md",
+        "playbooks/autopilot-stack.md",
+        "playbooks/babysit.md",
+        "playbooks/bug-fix.md",
+        "playbooks/eval.md",
+        "playbooks/feature.md",
+        "playbooks/hillclimb.md",
+        "playbooks/investigation.md",
+        "playbooks/multi-phase-plan.md",
+        "playbooks/opening-a-pr.md",
+        "playbooks/pause-safely.md",
+        "playbooks/perf-issue.md",
+        "playbooks/prototype.md",
+        "playbooks/refactoring.md",
+        "playbooks/runtime-forensics.md",
+        "playbooks/session-pickup.md",
+        "playbooks/shipping.md",
+        "playbooks/trace-forensics.md",
+        "playbooks/visual-parity.md",
+        "playbooks/worktree-cleanup.md"
+      ],
+      "verbatimFileCount": 16,
+      "mdLineCount": 583
+    },
+    {
+      "name": "principle-attack-the-premise_zh",
+      "upstreamName": "principle-attack-the-premise",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-attack-the-premise",
+      "localPath": "skills/principle-attack-the-premise_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 15
+    },
+    {
+      "name": "principle-boundary-discipline_zh",
+      "upstreamName": "principle-boundary-discipline",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-boundary-discipline",
+      "localPath": "skills/principle-boundary-discipline_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 11
+    },
+    {
+      "name": "principle-build-the-lever_zh",
+      "upstreamName": "principle-build-the-lever",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-build-the-lever",
+      "localPath": "skills/principle-build-the-lever_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 14
+    },
+    {
+      "name": "principle-encode-lessons-in-structure_zh",
+      "upstreamName": "principle-encode-lessons-in-structure",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-encode-lessons-in-structure",
+      "localPath": "skills/principle-encode-lessons-in-structure_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 11
+    },
+    {
+      "name": "principle-exhaust-the-design-space_zh",
+      "upstreamName": "principle-exhaust-the-design-space",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-exhaust-the-design-space",
+      "localPath": "skills/principle-exhaust-the-design-space_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 9
+    },
+    {
+      "name": "principle-experience-first_zh",
+      "upstreamName": "principle-experience-first",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-experience-first",
+      "localPath": "skills/principle-experience-first_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 19
+    },
+    {
+      "name": "principle-explain-the-number_zh",
+      "upstreamName": "principle-explain-the-number",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-explain-the-number",
+      "localPath": "skills/principle-explain-the-number_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 14
+    },
+    {
+      "name": "principle-fix-root-causes_zh",
+      "upstreamName": "principle-fix-root-causes",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-fix-root-causes",
+      "localPath": "skills/principle-fix-root-causes_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 14
+    },
+    {
+      "name": "principle-foundational-thinking_zh",
+      "upstreamName": "principle-foundational-thinking",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-foundational-thinking",
+      "localPath": "skills/principle-foundational-thinking_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 13
+    },
+    {
+      "name": "principle-guard-the-context-window_zh",
+      "upstreamName": "principle-guard-the-context-window",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-guard-the-context-window",
+      "localPath": "skills/principle-guard-the-context-window_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 12
+    },
+    {
+      "name": "principle-laziness-protocol_zh",
+      "upstreamName": "principle-laziness-protocol",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-laziness-protocol",
+      "localPath": "skills/principle-laziness-protocol_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 10
+    },
+    {
+      "name": "principle-make-operations-idempotent_zh",
+      "upstreamName": "principle-make-operations-idempotent",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-make-operations-idempotent",
+      "localPath": "skills/principle-make-operations-idempotent_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 15
+    },
+    {
+      "name": "principle-migrate-callers-then-delete-legacy-apis_zh",
+      "upstreamName": "principle-migrate-callers-then-delete-legacy-apis",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-migrate-callers-then-delete-legacy-apis",
+      "localPath": "skills/principle-migrate-callers-then-delete-legacy-apis_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 14
+    },
+    {
+      "name": "principle-minimize-reader-load_zh",
+      "upstreamName": "principle-minimize-reader-load",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-minimize-reader-load",
+      "localPath": "skills/principle-minimize-reader-load_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 15
+    },
+    {
+      "name": "principle-model-the-domain_zh",
+      "upstreamName": "principle-model-the-domain",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-model-the-domain",
+      "localPath": "skills/principle-model-the-domain_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 15
+    },
+    {
+      "name": "principle-never-block-on-the-human_zh",
+      "upstreamName": "principle-never-block-on-the-human",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-never-block-on-the-human",
+      "localPath": "skills/principle-never-block-on-the-human_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 15
+    },
+    {
+      "name": "principle-outcome-oriented-execution_zh",
+      "upstreamName": "principle-outcome-oriented-execution",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-outcome-oriented-execution",
+      "localPath": "skills/principle-outcome-oriented-execution_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 21
+    },
+    {
+      "name": "principle-prove-it-works_zh",
+      "upstreamName": "principle-prove-it-works",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-prove-it-works",
+      "localPath": "skills/principle-prove-it-works_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 11
+    },
+    {
+      "name": "principle-redesign-from-first-principles_zh",
+      "upstreamName": "principle-redesign-from-first-principles",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-redesign-from-first-principles",
+      "localPath": "skills/principle-redesign-from-first-principles_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 16
+    },
+    {
+      "name": "principle-separate-before-serializing-shared-state_zh",
+      "upstreamName": "principle-separate-before-serializing-shared-state",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-separate-before-serializing-shared-state",
+      "localPath": "skills/principle-separate-before-serializing-shared-state_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 11
+    },
+    {
+      "name": "principle-sequence-verifiable-units_zh",
+      "upstreamName": "principle-sequence-verifiable-units",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-sequence-verifiable-units",
+      "localPath": "skills/principle-sequence-verifiable-units_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 13
+    },
+    {
+      "name": "principle-subtract-before-you-add_zh",
+      "upstreamName": "principle-subtract-before-you-add",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-subtract-before-you-add",
+      "localPath": "skills/principle-subtract-before-you-add_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 18
+    },
+    {
+      "name": "principle-test-behavior-not-implementation_zh",
+      "upstreamName": "principle-test-behavior-not-implementation",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-test-behavior-not-implementation",
+      "localPath": "skills/principle-test-behavior-not-implementation_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 16
+    },
+    {
+      "name": "principle-type-system-discipline_zh",
+      "upstreamName": "principle-type-system-discipline",
+      "renamedForCollision": false,
+      "category": "principle",
+      "upstreamPath": "pstack/skills/principle-type-system-discipline",
+      "localPath": "skills/principle-type-system-discipline_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 15
+    },
+    {
+      "name": "recall_zh",
+      "upstreamName": "recall",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/recall",
+      "localPath": "skills/recall_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 35
+    },
+    {
+      "name": "reflect_zh",
+      "upstreamName": "reflect",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/reflect",
+      "localPath": "skills/reflect_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 17
+    },
+    {
+      "name": "reframe_zh",
+      "upstreamName": "reframe",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/reframe",
+      "localPath": "skills/reframe_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 16
+    },
+    {
+      "name": "setup-pstack_zh",
+      "upstreamName": "setup-pstack",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/setup-pstack",
+      "localPath": "skills/setup-pstack_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 80
+    },
+    {
+      "name": "sharpen_zh",
+      "upstreamName": "sharpen",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/sharpen",
+      "localPath": "skills/sharpen_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 16
+    },
+    {
+      "name": "show-me-your-work_zh",
+      "upstreamName": "show-me-your-work",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/show-me-your-work",
+      "localPath": "skills/show-me-your-work_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 2,
+      "mdLineCount": 82
+    },
+    {
+      "name": "statechart_zh",
+      "upstreamName": "statechart",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/statechart",
+      "localPath": "skills/statechart_zh",
+      "mdFiles": [
+        "SKILL.md",
+        "references/render.md"
+      ],
+      "verbatimFileCount": 496,
+      "mdLineCount": 367
+    },
+    {
+      "name": "swarm_zh",
+      "upstreamName": "swarm",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/swarm",
+      "localPath": "skills/swarm_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 41
+    },
+    {
+      "name": "pstack-tdd_zh",
+      "upstreamName": "tdd",
+      "renamedForCollision": true,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/tdd",
+      "localPath": "skills/pstack-tdd_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 42
+    },
+    {
+      "name": "pstack-teach_zh",
+      "upstreamName": "teach",
+      "renamedForCollision": true,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/teach",
+      "localPath": "skills/pstack-teach_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 21
+    },
+    {
+      "name": "technical-writing_zh",
+      "upstreamName": "technical-writing",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/technical-writing",
+      "localPath": "skills/technical-writing_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 70
+    },
+    {
+      "name": "typescript-best-practices_zh",
+      "upstreamName": "typescript-best-practices",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/typescript-best-practices",
+      "localPath": "skills/typescript-best-practices_zh",
+      "mdFiles": [
+        "SKILL.md",
+        "references/patterns.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 359
+    },
+    {
+      "name": "unslop_zh",
+      "upstreamName": "unslop",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/unslop",
+      "localPath": "skills/unslop_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 40
+    },
+    {
+      "name": "why_zh",
+      "upstreamName": "why",
+      "renamedForCollision": false,
+      "category": "workflow",
+      "upstreamPath": "pstack/skills/why",
+      "localPath": "skills/why_zh",
+      "mdFiles": [
+        "SKILL.md"
+      ],
+      "verbatimFileCount": 0,
+      "mdLineCount": 9
+    }
+  ]
+}
