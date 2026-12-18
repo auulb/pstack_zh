@@ -6,9 +6,24 @@ SKILLS_SRC="$REPO_ROOT/skills"
 TARGET_DIR="${TARGET_DIR:-$HOME/.gemini/config/skills}"
 FORCE=0
 
-if [[ "${1:-}" == "--force" ]]; then
-  FORCE=1
-fi
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --force)
+      FORCE=1
+      shift
+      ;;
+    -h|--help)
+      echo "Usage: $(basename "$0") [--force]"
+      echo "Install pstack_zh skill symlinks into TARGET_DIR (default: ~/.gemini/config/skills)."
+      exit 0
+      ;;
+    *)
+      echo "ERROR: Unknown option: $1" >&2
+      echo "Usage: $(basename "$0") [--force]" >&2
+      exit 2
+      ;;
+  esac
+done
 
 mkdir -p "$TARGET_DIR"
 

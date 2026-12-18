@@ -8,13 +8,21 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
+const skillsRoot = path.join(repoRoot, "skills");
 const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, "manifest.json"), "utf8"));
 
 const argv = process.argv.slice(2);
 const checkInstall = argv.includes("--check-install");
 const sliceMode = argv.includes("--slice");
 const upstreamIdx = argv.indexOf("--upstream");
-const upstreamRoot = upstreamIdx >= 0 ? argv[upstreamIdx + 1] : null;
+let upstreamRoot = null;
+if (upstreamIdx >= 0) {
+  upstreamRoot = argv[upstreamIdx + 1] || null;
+  if (!upstreamRoot || upstreamRoot.startsWith("--") || !fs.existsSync(upstreamRoot)) {
+    console.error(`ERROR: --upstream requires an existing directory path (got: ${upstreamRoot || "<missing>"}).`);
+    process.exit(2);
+  }
+}
 const targetDir = process.env.TARGET_DIR || path.join(os.homedir(), ".gemini", "config", "skills");
 
 const upstreamNames = manifest.skills.map((s) => s.upstreamName);
@@ -48,10 +56,16 @@ function sha256(filePath) {
 function parseFrontmatter(content) {
   const m = content.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) return null;
-  return { raw: m[1], body: m[2] };
+  const bodyStartLine = m[0].slice(0, m[0].length - m[2].length).split("\n").length;
+  return { raw: m[1], body: m[2], bodyStartLine };
 }
 
-function checkRelativeLinks(filePath, content, allowMissingSiblingInSlice) {
+// Mask fenced code blocks with equal numbers of newlines so reported line numbers stay exact
+function maskFencedCodePreserveLines(text) {
+  return text.replace(/```[\s\S]*?```/g, (block) => "\n".repeat(block.split("\n").length - 1));
+}
+
+function checkRelativeLinks(filePath, content, allowMissingSiblingInSlice, enforceInsideSkillsRoot) {
   const stripped = content.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]+`/g, "");
   const linkRe = /\[[^\]]*\]\(([^)]+)\)/g;
   let m;
@@ -64,11 +78,33 @@ function checkRelativeLinks(filePath, content, allowMissingSiblingInSlice) {
       continue;
     }
     const resolved = path.resolve(path.dirname(filePath), target);
+    if (enforceInsideSkillsRoot) {
+      const relToSkills = path.relative(skillsRoot, resolved);
+      if (relToSkills.startsWith("..") || path.isAbsolute(relToSkills)) {
+        err(`Symlink-unsafe relative link escaping skills/ in ${path.relative(repoRoot, filePath)}: (${m[1]})`);
+        continue;
+      }
+    }
     if (!fs.existsSync(resolved)) {
       if (allowMissingSiblingInSlice && target.startsWith("../") && target.endsWith("/SKILL.md")) {
         continue;
       }
       err(`Broken relative link in ${path.relative(repoRoot, filePath)}: (${m[1]}) -> ${resolved}`);
+    }
+  }
+}
+
+function checkUntranslatedProseLines(relLabel, text, startLineOffset) {
+  const masked = maskFencedCodePreserveLines(text);
+  const lines = masked.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const s = lines[i].trim();
+    if (!s || s.startsWith("|") || s.startsWith("http") || s.startsWith("# ")) continue;
+    if (!cjkRe.test(s)) {
+      const words = s.match(/[A-Za-z]{2,}/g) || [];
+      if (words.length >= 20) {
+        err(`Possible untranslated English line (${words.length} words) at ${relLabel}:${startLineOffset + i}: ${s.slice(0, 100)}`);
+      }
     }
   }
 }
@@ -104,12 +140,14 @@ for (const skill of manifest.skills) {
     }
 
     let bodyToCheck = content;
+    let bodyStartLine = 1;
     if (relMd === "SKILL.md") {
       const fm = parseFrontmatter(content);
       if (!fm) {
         err(`Invalid or missing YAML frontmatter in ${skill.localPath}/SKILL.md`);
       } else {
         bodyToCheck = fm.body;
+        bodyStartLine = fm.bodyStartLine;
         yamlFrontmattersToCheck.push({ label: `${skill.localPath}/SKILL.md`, raw: fm.raw });
 
         const nameMatch = fm.raw.match(/^name:\s*(.+)$/m);
@@ -159,26 +197,12 @@ for (const skill of manifest.skills) {
       err(`Un-suffixed sibling skill path "../${m[1]}/SKILL.md" in ${skill.localPath}/${relMd}`);
     }
     for (const m of nonCode.matchAll(badCollisionRe)) {
-      // Allow explicit mention of matt_zh's tdd_zh/teach_zh only if not in pstack skills; flag all hits
       err(`Collision-unsafe reference "${m[0]}" (must use pstack-tdd_zh / pstack-teach_zh) in ${skill.localPath}/${relMd}`);
     }
 
-    checkRelativeLinks(mdPath, content, sliceMode);
+    checkRelativeLinks(mdPath, content, sliceMode, true);
+    checkUntranslatedProseLines(`${skill.localPath}/${relMd}`, bodyToCheck, bodyStartLine);
 
-    // Check long untranslated English-only prose lines (>= 20 English words, 0 CJK, outside code blocks)
-    const proseLines = nonCode.split("\n");
-    for (let i = 0; i < proseLines.length; i++) {
-      const s = proseLines[i].trim();
-      if (!s || s.startsWith("|") || s.startsWith("http") || s.startsWith("# ")) continue;
-      if (!cjkRe.test(s)) {
-        const words = s.match(/[A-Za-z]{2,}/g) || [];
-        if (words.length >= 20) {
-          err(`Possible untranslated English line (${words.length} words) at ${skill.localPath}/${relMd}:${i + 1}: ${s.slice(0, 100)}`);
-        }
-      }
-    }
-
-    // Optional upstream line-count ratio check
     if (upstreamRoot) {
       const upMd = path.join(upstreamRoot, skill.upstreamPath, relMd);
       if (fs.existsSync(upMd)) {
@@ -193,7 +217,82 @@ for (const skill of manifest.skills) {
   }
 }
 
-// 2. Check YAML syntax using Ruby standard library
+// 2. Check unslop_zh stable rule numbers if present
+const unslopPath = path.join(repoRoot, "skills/unslop_zh/SKILL.md");
+if (fs.existsSync(unslopPath)) {
+  const unslopTxt = fs.readFileSync(unslopPath, "utf8");
+  const expectedNums = [3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33];
+  for (const n of expectedNums) {
+    const re = new RegExp(`^${n}\\.\\s`, "m");
+    if (!re.test(unslopTxt)) {
+      err(`unslop_zh missing stable rule number ${n}.`);
+    }
+  }
+}
+
+// 3. Check dual-copy parity, YAML, links & slash commands for agents & harness docs
+for (const agent of manifest.agents) {
+  const rootCopy = path.join(repoRoot, agent.localPath);
+  const skillCopy = path.join(repoRoot, agent.skillCopy);
+  const rootExists = fs.existsSync(rootCopy);
+  const skillExists = fs.existsSync(skillCopy);
+  if (!sliceMode && (!rootExists || !skillExists)) {
+    err(`Missing agent dual copy: ${agent.localPath} (${rootExists}) vs ${agent.skillCopy} (${skillExists})`);
+  } else if (rootExists && skillExists) {
+    if (sha256(rootCopy) !== sha256(skillCopy)) {
+      err(`Agent copy mismatch: ${agent.localPath} != ${agent.skillCopy}`);
+    }
+    const content = fs.readFileSync(rootCopy, "utf8");
+    const fm = parseFrontmatter(content);
+    if (!fm) {
+      err(`Invalid or missing YAML frontmatter in ${agent.localPath}`);
+    } else {
+      yamlFrontmattersToCheck.push({ label: agent.localPath, raw: fm.raw });
+      const descMatch = fm.raw.match(/^description:\s*(.+)$/m);
+      const descVal = descMatch ? descMatch[1].trim().replace(/^["']|["']$/g, "") : "";
+      if (!descVal.startsWith("[中文] ")) {
+        err(`Agent description missing "[中文] " prefix in ${agent.localPath}`);
+      }
+      const nonCode = fm.body.replace(/```[\s\S]*?```/g, "");
+      for (const m of nonCode.matchAll(slashSkillRe)) {
+        err(`Un-suffixed slash command "/${m[1]}" in ${agent.localPath}`);
+      }
+      for (const m of nonCode.matchAll(badCollisionRe)) {
+        err(`Collision-unsafe reference "${m[0]}" in ${agent.localPath}`);
+      }
+      checkRelativeLinks(skillCopy, content, sliceMode, true);
+      checkUntranslatedProseLines(agent.localPath, fm.body, fm.bodyStartLine);
+    }
+    if (!cjkRe.test(content)) {
+      err(`Agent file not localized to Chinese: ${agent.localPath}`);
+    }
+  }
+}
+
+for (const hd of manifest.harnessDocs) {
+  const rootCopy = path.join(repoRoot, hd.localPath);
+  if (!fs.existsSync(rootCopy)) {
+    err(`Missing harness doc: ${hd.localPath}`);
+    continue;
+  }
+  const content = fs.readFileSync(rootCopy, "utf8");
+  if (!cjkRe.test(content)) {
+    err(`Harness doc not localized to Chinese: ${hd.localPath}`);
+  }
+  checkRelativeLinks(rootCopy, content, sliceMode, false);
+  for (const sc of hd.skillCopies || []) {
+    const scPath = path.join(repoRoot, sc);
+    const parentSkillMd = path.join(path.dirname(path.dirname(scPath)), "SKILL.md");
+    if (sliceMode && !fs.existsSync(parentSkillMd)) continue;
+    if (!fs.existsSync(scPath)) {
+      err(`Missing skill harness copy: ${sc}`);
+    } else if (sha256(rootCopy) !== sha256(scPath)) {
+      err(`Harness copy mismatch: ${hd.localPath} != ${sc}`);
+    }
+  }
+}
+
+// 4. Validate all YAML frontmatters (skills + agents) using Ruby standard library
 if (yamlFrontmattersToCheck.length > 0) {
   try {
     const payload = JSON.stringify(yamlFrontmattersToCheck);
@@ -212,65 +311,18 @@ if (yamlFrontmattersToCheck.length > 0) {
   }
 }
 
-// 3. Check unslop_zh stable rule numbers if present
-const unslopPath = path.join(repoRoot, "skills/unslop_zh/SKILL.md");
-if (fs.existsSync(unslopPath)) {
-  const unslopTxt = fs.readFileSync(unslopPath, "utf8");
-  const expectedNums = [3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33];
-  for (const n of expectedNums) {
-    const re = new RegExp(`^${n}\\.\\s`, "m");
-    if (!re.test(unslopTxt)) {
-      err(`unslop_zh missing stable rule number ${n}.`);
-    }
-  }
-}
-
-// 4. Check dual-copy parity for agents & harness docs
-for (const agent of manifest.agents) {
-  const rootCopy = path.join(repoRoot, agent.localPath);
-  const skillCopy = path.join(repoRoot, agent.skillCopy);
-  const rootExists = fs.existsSync(rootCopy);
-  const skillExists = fs.existsSync(skillCopy);
-  if (!sliceMode && (!rootExists || !skillExists)) {
-    err(`Missing agent dual copy: ${agent.localPath} (${rootExists}) vs ${agent.skillCopy} (${skillExists})`);
-  } else if (rootExists && skillExists) {
-    if (sha256(rootCopy) !== sha256(skillCopy)) {
-      err(`Agent copy mismatch: ${agent.localPath} != ${agent.skillCopy}`);
-    }
-    if (!cjkRe.test(fs.readFileSync(rootCopy, "utf8"))) {
-      err(`Agent file not localized to Chinese: ${agent.localPath}`);
-    }
-  }
-}
-
-for (const hd of manifest.harnessDocs) {
-  const rootCopy = path.join(repoRoot, hd.localPath);
-  if (!fs.existsSync(rootCopy)) {
-    err(`Missing harness doc: ${hd.localPath}`);
-    continue;
-  }
-  if (!cjkRe.test(fs.readFileSync(rootCopy, "utf8"))) {
-    err(`Harness doc not localized to Chinese: ${hd.localPath}`);
-  }
-  for (const sc of hd.skillCopies || []) {
-    const scPath = path.join(repoRoot, sc);
-    const parentSkillMd = path.join(path.dirname(path.dirname(scPath)), "SKILL.md");
-    if (sliceMode && !fs.existsSync(parentSkillMd)) continue;
-    if (!fs.existsSync(scPath)) {
-      err(`Missing skill harness copy: ${sc}`);
-    } else if (sha256(rootCopy) !== sha256(scPath)) {
-      err(`Harness copy mismatch: ${hd.localPath} != ${sc}`);
-    }
-  }
-}
-
 // 5. Optional upstream verbatim SHA-256 check across all 514 verbatim files
 let verbatimChecked = 0;
 if (upstreamRoot) {
+  let upstreamSkillsFound = 0;
   for (const skill of manifest.skills) {
     const upDir = path.join(upstreamRoot, skill.upstreamPath);
     const dstDir = path.join(repoRoot, skill.localPath);
-    if (!fs.existsSync(upDir)) continue;
+    if (!fs.existsSync(upDir)) {
+      err(`Missing upstream skill dir under --upstream: ${upDir}`);
+      continue;
+    }
+    upstreamSkillsFound++;
     const walk = (dir) => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const abs = path.join(dir, entry.name);
@@ -293,9 +345,12 @@ if (upstreamRoot) {
     };
     walk(upDir);
   }
+  if (upstreamSkillsFound === 0 || verbatimChecked === 0) {
+    err(`--upstream verification checked 0 expected verbatim files (found ${upstreamSkillsFound} skills)`);
+  }
 }
 
-// 6. Optional local install check
+// 6. Optional local install check (using lstatSync to catch broken/dangling symlinks!)
 let symlinksOk = 0;
 let mattOk = 0;
 if (checkInstall) {
@@ -303,33 +358,47 @@ if (checkInstall) {
     const expectedTarget = path.join(repoRoot, skill.localPath);
     const linkPath = path.join(targetDir, skill.name);
     if (sliceMode && !fs.existsSync(path.join(expectedTarget, "SKILL.md"))) continue;
-    if (!fs.existsSync(linkPath)) {
-      err(`Missing installed symlink: ${linkPath}`);
+    let st;
+    try {
+      st = fs.lstatSync(linkPath);
+    } catch (e) {
+      if (e.code === "ENOENT") {
+        err(`Missing installed symlink: ${linkPath}`);
+        continue;
+      }
+      throw e;
+    }
+    if (!st.isSymbolicLink()) {
+      err(`Installed path is not a symlink: ${linkPath}`);
     } else {
-      const st = fs.lstatSync(linkPath);
-      if (!st.isSymbolicLink()) {
-        err(`Installed path is not a symlink: ${linkPath}`);
+      const real = fs.readlinkSync(linkPath);
+      if (real !== expectedTarget) {
+        err(`Symlink mismatch for ${skill.name}: points to ${real}, expected ${expectedTarget}`);
+      } else if (!fs.existsSync(path.join(linkPath, "SKILL.md"))) {
+        err(`Broken/dangling symlink or unreadable SKILL.md: ${linkPath} -> ${real}`);
       } else {
-        const real = fs.readlinkSync(linkPath);
-        if (real !== expectedTarget) {
-          err(`Symlink mismatch for ${skill.name}: points to ${real}, expected ${expectedTarget}`);
-        } else if (!fs.existsSync(path.join(linkPath, "SKILL.md"))) {
-          err(`Symlink target SKILL.md unreadable: ${linkPath}/SKILL.md`);
-        } else {
-          symlinksOk++;
-        }
+        symlinksOk++;
       }
     }
   }
-  // Ensure matt_zh collision targets remain pointing to matt_zh (when checking real targetDir)
+  // Ensure matt_zh collision targets remain valid symlinks pointing to matt_zh
   for (const mattName of ["tdd_zh", "teach_zh"]) {
     const mp = path.join(targetDir, mattName);
-    if (fs.existsSync(mp) && fs.lstatSync(mp).isSymbolicLink()) {
+    let st;
+    try {
+      st = fs.lstatSync(mp);
+    } catch (e) {
+      if (e.code === "ENOENT") continue;
+      throw e;
+    }
+    if (st.isSymbolicLink()) {
       const real = fs.readlinkSync(mp);
-      if (real.includes("/matt_zh/")) {
-        mattOk++;
-      } else {
+      if (!real.includes("/matt_zh/")) {
         err(`Unexpected symlink target for matt_zh skill ${mattName}: ${real}`);
+      } else if (!fs.existsSync(path.join(mp, "SKILL.md"))) {
+        err(`Broken/dangling symlink for matt_zh skill ${mattName}: ${mp} -> ${real}`);
+      } else {
+        mattOk++;
       }
     }
   }

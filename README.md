@@ -1,6 +1,6 @@
 # pstack 中文镜像 (`pstack_zh`)
 
-本仓库是 [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack)（作者 Lauren Tan `@poteto`）的完整中文镜像，共包含 **60 个技能**（36 个工作流/工具技能 + 24 条工程原则、22 份 Playbook、91 个翻译 Markdown 文档、2 个子代理定义、514 个逐字节原样保留的脚本与形式化验证语料）以及 **Antigravity + Claude Code 双平台中文适配表**。
+本仓库是 [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack)（作者 Lauren Tan `@poteto`）的完整中文镜像，共包含 **60 个技能**（36 个工作流/工具技能 + 24 条工程原则、22 份 Playbook、91 份上游技能/参考 Markdown 文档与 4 份同步内置副本、2 个子代理定义、514 个逐字节原样保留的脚本与形式化验证语料）以及 **Antigravity + Claude Code 双平台中文适配表**。
 
 - **上游基线**：`v0.15.51` · `pstack` 最新提交 [`aa9d1dfe`](https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb)（`main` @ `8519d086` · `2026-12-03 20:00:21 -0600`）
 - **与 `matt_zh` 零冲突共存**：与 `matt_zh` 重名的 2 个技能已独立命名为 `pstack-tdd_zh`（原 `tdd`）和 `pstack-teach_zh`（原 `teach`），其余 58 个统一采用 `<原名>_zh`。
@@ -54,16 +54,16 @@ pstack_zh/
 | `/blast-radius_zh` | `blast-radius` | 在变更上线前，超越 diff 本身排查它可能在其他地方破坏什么，并通过运行真实代码（而非纸上谈兵）来证明其所依赖的唯一安全事实。适用于“X 的爆炸半径”、“这会破坏什么”或审查你不放心的小型 diff。 | 1 md |
 | `/bro_zh` | `bro` | 用平实直白的人话重述上一条消息，去掉所有行话与术语。 | 1 md |
 | `/correct_zh` | `correct` | 找出代理在本仓库中反复犯的同类错误，并让每一类错误变得无法发生。优先级依次为：架构消除、类型约束、报错中指明替代方案的 lint、行为测试，最后才写文档。证明每条新检查能在真实历史错误上失败。每次被操作者纠正时重复此流程。适用于 /correct_zh。 | 1 md |
-| `/create-formal-verification-skill_zh` | `create-formal-verification-skill` | 为项目生成本地形式化验证技能，用最合适的验证工具对 Bug 成本最高且测试最难覆盖的代码进行验证（支持任意语言）。用于 /create-formal-verification-skill_zh、\"对这个竞态做模型检测\"、\"证明这个不变量\"，或当并发、重试、状态机、解析器或不安全代码需要超越常规测试的保障时。 | 1 md |
-| `/create-verification-skill_zh` | `create-verification-skill` | 为项目生成本地验证技能（.cursor/skills/verify-<app>/），像真实用户一样驱动应用并捕获证据——适用于任何语言、框架或平台。用于 /create-verification-skill_zh、\"为这个仓库做一个控制技能\"，或当项目缺乏脚本化方式来证明 UI/CLI/服务行为时。 | 4 md |
+| `/create-formal-verification-skill_zh` | `create-formal-verification-skill` | 为项目生成本地形式化验证技能，用最合适的验证工具对 Bug 成本最高且测试最难覆盖的代码进行验证（支持任意语言）。用于 /create-formal-verification-skill_zh、“对这个竞态做模型检测”、“证明这个不变量”，或当并发、重试、状态机、解析器或不安全代码需要超越常规测试的保障时。 | 1 md |
+| `/create-verification-skill_zh` | `create-verification-skill` | 为项目生成本地验证技能（.cursor/skills/verify-<app>/），像真实用户一样驱动应用并捕获证据——适用于任何语言、框架或平台。用于 /create-verification-skill_zh、“为这个仓库做一个控制技能”，或当项目缺乏脚本化方式来证明 UI/CLI/服务行为时。 | 4 md |
 | `/figure-it-out_zh` | `figure-it-out` | 当没有更窄的现成剧本适配时，设计一套可审计的工作剧本：适用于大型迁移、雄心勃勃的多部分变更，或人类离开后再回来审查的工作。按任务缩放严谨度、运行假设验证循环并记录决策。适用于 /figure-it-out_zh 或“自己想办法搞定（figure it out）”。 | 1 md |
 | `/how_zh` | `how` | 用于回答“X 是如何运作的”、修改代码前的代码走读，以及代码归属/分层/放置位置问题（“这段代码该放哪”“哪个包负责这个”“这层对不对”）。解释子系统架构、运行时流程与上手心智模型。如需了解设计动机，请使用 why_zh。 | 1 md |
 | `/in-your-own-words_zh` | `in-your-own-words` | 用你自己的话复述你所理解的用户目标，以及用户真正想解决的问题。用于 /in-your-own-words_zh。 | 1 md |
-| `/interrogate_zh` | `interrogate` | 适用于 \"interrogate\"、\"对抗式审查\"、\"多模型审查\"、\"挑刺/质疑这个方案\"、\"压力测试这段代码\"、\"寻找盲点\" 或 \"把这东西拆穿\"。由对抗者尝试击破变更或设计，只有经实际运行证实的发现才能保留。 | 1 md |
+| `/interrogate_zh` | `interrogate` | 适用于“interrogate”、“对抗式审查”、“多模型审查”、“挑刺/质疑这个方案”、“压力测试这段代码”、“寻找盲点”或“把这东西拆穿”。由对抗者尝试击破变更或设计，只有经实际运行证实的发现才能保留。 | 1 md |
 | `/ketchup_zh` | `ketchup` | 用平实直白的语言和精简图示，向用户同步本对话自其上次发言以来的所有变化。列出每一项等待用户拍板的事项，并提供仅凭本条回复即可做决定所需的全部信息。用于 /ketchup_zh。 | 1 md |
 | `/ketchup-video_zh` | `ketchup-video` | 与 /ketchup_zh 类似地向用户同步进展，但用一段带字幕的幻灯片短视频呈现发生了什么，并在下方以文字展示等待拍板的事项。用于 /ketchup-video_zh。 | 1 md |
-| `/maintain-formal-verification-skill_zh` | `maintain-formal-verification-skill` | 在代码变更后让项目的形式化验证重新与代码对齐：定位触及已验证代码的提交，更新模型、验证框架或性质以反映当前代码，重新运行并判定每个失败是验证漂移还是代码 Bug。用于 /maintain-formal-verification-skill_zh、\"模型是否还与代码一致\"，或在合入或重构触及已验证代码却未重跑验证之后。 | 1 md |
-| `/maintain-verification-skill_zh` | `maintain-verification-skill` | 定期巡检并保持项目验证技能与功能地图真实可靠：按功能并行阅读源码、用单一实时会话驱动全部功能，最多提交一个经过实证修正的 PR。用于 /maintain-verification-skill_zh 或 \"审计验证技能\"。 | 1 md |
+| `/maintain-formal-verification-skill_zh` | `maintain-formal-verification-skill` | 在代码变更后让项目的形式化验证重新与代码对齐：定位触及已验证代码的提交，更新模型、验证框架或性质以反映当前代码，重新运行并判定每个失败是验证漂移还是代码 Bug。用于 /maintain-formal-verification-skill_zh、“模型是否还与代码一致”，或在合入或重构触及已验证代码却未重跑验证之后。 | 1 md |
+| `/maintain-verification-skill_zh` | `maintain-verification-skill` | 定期巡检并保持项目验证技能与功能地图真实可靠：按功能并行阅读源码、用单一实时会话驱动全部功能，最多提交一个经过实证修正的 PR。用于 /maintain-verification-skill_zh 或“审计验证技能”。 | 1 md |
 | `/make-bot-ui_zh` | `make-bot-ui` | 在构建自定义 UI（页面、仪表盘、按钮）以通过 Webhook 唤醒 Grok Bot、需要用户提供 Webhook sender key，或将该 UI 暴露到 Tailscale 网络时使用。 | 1 md |
 | `/no-comments_zh` | `no-comments` | 启动 Comment Sicko 子代理，修复被采纳的发现，并为声称存在的约束提供代码化编码方案。 | 1 md |
 | `/no-prose_zh` | `no-prose` | 审计面向代理的非结构化散文说明，将可强制执行的规则替换为代码、类型、lint 和测试，并通过盲测消融（blinded ablation）裁剪剩余文本。适用于 /no-prose_zh。 | 1 md |
@@ -117,7 +117,7 @@ pstack_zh/
 
 ## 翻译与本地化约定
 
-- **忠实还原**：全部 91 个技能与参考 `.md` 文件完整译为地道技术中文；`poteto-mode_zh/scripts/`、`show-me-your-work_zh/scripts/` 与 `statechart_zh/scripts/` 共 514 个脚本/语料文件与上游逐字节一致。
+- **忠实还原**：全部 91 份上游技能/参考 `.md` 文档（另含 4 份同步内置副本）完整译为地道技术中文；`poteto-mode_zh/scripts/`、`show-me-your-work_zh/scripts/` 与 `statechart_zh/scripts/` 共 514 个脚本/语料文件与上游逐字节一致。
 - **双语写作增强**：`unslop_zh` 严格保留全部 28 条稳定规则编号（`3, 5, 7..33`）与英文例词，同时与 `technical-writing_zh` 一并补充中文常见表达示例，兼顾中英双语写作。
 - **软链自包含**：`poteto-agent.md`、`comment-sicko.md` 与 `antigravity.md` 除保留在标准根目录外，同步内置于消费它们的技能 `references/` 中并由 `verify.mjs` 强制校验哈希一致。
 - **外部非本包命令保持原样**：`/deslop`、`control-cli`、`control-ui`、`/create-skill`、`/loop`、`/autopilot`、Bugbot 等上游外部依赖均保留原名。

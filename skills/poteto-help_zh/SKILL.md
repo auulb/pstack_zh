@@ -24,7 +24,7 @@ disable-model-invocation: true
 
 检查会影响答案的本地状态，但只在确实影响结论时才提及：
 
-- 若不存在 `~/.cursor/rules/pstack-models.mdc`，说明当前用户尚未运行过 `/setup-pstack_zh`，因此所有角色都会使用默认模型。
+- 若不存在 `~/.gemini/config/rules/pstack-models.md`（Antigravity）或 `~/.cursor/rules/pstack-models.mdc`（Cursor），说明当前用户尚未运行过 `/setup-pstack_zh`，因此所有角色都会使用默认模型。
 - 若项目中没有 `verify-*` 技能或其他应用测试驱动框架（app harness），说明代理无法以脚本化方式驱动应用。当问题涉及证明改动生效时，提及 [`/create-verification-skill_zh`](../create-verification-skill_zh/SKILL.md)。
 - 若项目中没有形式化验证技能，说明没有任何性质在测试覆盖之外得到检验。当问题涉及竞态条件、不变量或其他测试极难触达的场景时，提及 [`/create-formal-verification-skill_zh`](../create-formal-verification-skill_zh/SKILL.md)。如果已存在形式化验证技能，且其覆盖的代码在它记录的“上次同步提交”之后发生了变更，那么当问题触及这部分代码时，提及 [`/maintain-formal-verification-skill_zh`](../maintain-formal-verification-skill_zh/SKILL.md)。
 
@@ -39,11 +39,11 @@ disable-model-invocation: true
 2. 运行 [`/setup-pstack_zh`](../setup-pstack_zh/SKILL.md)。它会询问推理预算、为每个角色映射模型并写入规则文件。该规则会在新对话中生效。随后，除非项目中已经存在对应技能，否则它会分别提议一次：为项目生成验证技能（verification skill）与形式化验证技能（formal verification skill）。
 3. 用 `/poteto-mode_zh` 配合明确目标以及可判定通过/失败的验收检查，开始一项真实任务。
 
-仅安装插件不会产生任何变化，直到用户主动调用某个技能。详见 [README](../../README.md) 与 [上游指南第 1 页](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md)。可按 [`references/prompting.md`](references/prompting.md) 主动提出帮用户润色第一条提示词。
+仅安装技能包不会产生任何变化，直到用户主动调用某个技能。详情见 [pstack_zh README](https://github.com/auulb/pstack_zh/blob/main/README.md) 与 [上游指南第 1 页](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md)。可按 [`references/prompting.md`](references/prompting.md) 主动提出帮用户润色第一条提示词。
 
 如果用户担心成本，说明 token 消耗在哪里以及如何省钱。pstack 额外的 token 主要花在子代理（subagent）和评审小组（review panel）上。重新运行 `/setup-pstack_zh`，选择更小的推理预算或更便宜的模型即可。将角色设为 `auto` 或 `inherit-parent` 会沿用当前对话模型，当对话运行在 Auto 或更便宜的模型上时可显著节省 token。缩短评审小组列表会减少并发子代理数量（列表每项对应一个子代理）。把 `/poteto-mode_zh` 留给确实需要严谨度的任务。
 
-pstack 面向 Cursor 构建，在 Antigravity 中使用时请参考 [Antigravity 适配说明](../poteto-mode_zh/references/antigravity-harness.md)；在 Claude Code 中可通过 `/plugin marketplace add cursor/plugins` 和 `/plugin install pstack@cursor-plugins` 安装（详见 [Claude Code 适配说明](../../docs/harness/claude-code.md)）。二者均将 Cursor 名称映射为对应平台工具，并对依赖 Cursor 专属功能（如 Bugbot 或 Automations）的步骤附带一行说明跳过。
+pstack 面向 Cursor 构建，在 Antigravity 中使用时请参考 [Antigravity 适配说明](../poteto-mode_zh/references/antigravity-harness.md)；在 Claude Code 中可通过 `/plugin marketplace add cursor/plugins` 和 `/plugin install pstack@cursor-plugins` 安装（详见 [Claude Code 适配说明](https://github.com/auulb/pstack_zh/blob/main/docs/harness/claude-code.md)）。二者均将 Cursor 名称映射为对应平台工具，并对依赖 Cursor 专属功能（如 Bugbot 或 Automations）的步骤附带一行说明跳过。
 
 由于采用了 Agent Skills 格式，其他工具也能读取这些技能。但大多数工作流技能（包括 `/poteto-mode_zh`、`/how_zh` 和 `/pstack-teach_zh`）会派生 Cursor 子代理（部分指定了按角色分配的模型），且 Custom Modes 和 `/loop` 属于 Cursor 功能，因此这些部分在其他工具中可能无法运行。
 
@@ -144,7 +144,7 @@ pstack 没有专门的规划技能，可与 Cursor 的 Plan Mode 搭配使用。
 | 随口提的问题被当成了上一任务的下一步 | 说明“新任务（new task）”，或告知这一轮不需要走模式。 |
 | 刚选的新模型没有生效 | `/setup-pstack_zh` 写入的规则只对新对话生效，请开启新对话。 |
 | 运行成本高于预期 | 参见“完成初始化配置”中的成本说明段落。 |
-| 技能没有自动加载 | 只有 `/setup-pstack_zh` 会根据自然语言自动加载。其余技能需要用户手动输入，或由 `/poteto-mode_zh` 在需要时调用（且它不会调用所有技能）。 |
+| 技能没有自动加载 | 为保持零常驻上下文占用，`pstack_zh` 的全部 60 个技能（含 `/setup-pstack_zh`）均设置了 `disable-model-invocation: true`，需要用户通过 `/<skill>_zh` 显式触发，或由 `/poteto-mode_zh` 在步骤需要时按同级路径自动加载。 |
 | 并行代理互相覆盖了改动 | 给每个代理分配独立的 worktree，或作为云端代理运行（每个云端代理都有独立机器）。 |
 | 挂机跑了一夜，一直在动却什么都没完成 | `/loop` 需要一个可判定通过/失败的检查条件，而不是时长。参见 [上游指南第 7 页](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md)。 |
 | 回复仅凭编译通过就宣称成功 | 要求展示真实命令输出、流程录屏、存储值或性能剖析数据。这就是“证明它有效（prove-it-works）”原则。 |
